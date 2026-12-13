@@ -1,0 +1,12 @@
+name: autograde
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Optional: add the protected-path check here (see earlier notes)
+      - run: make test
